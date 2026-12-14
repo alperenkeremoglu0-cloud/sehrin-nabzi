@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Şehir Nabzı · Belediye Paneli</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root { --kritik:#d62828; --yuksek:#f77f00; --orta:#e9c46a; --dusuk:#2a9d8f; --bg:#0f1720; --kart:#17212b; --yazi:#e6edf3; --soluk:#8b98a5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--yazi); height:100vh; display:grid; grid-template-rows:auto 1fr; }
+  header { display:flex; align-items:center; gap:24px; padding:12px 20px; border-bottom:1px solid #253240; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; font-weight:650; }
+  header h1 span { color:var(--kritik); }
+  .sayac { display:flex; gap:14px; font-size:13px; color:var(--soluk); }
+  .sayac b { color:var(--yazi); font-size:16px; margin-right:4px; }
+  .canli { margin-left:auto; font-size:12px; color:var(--soluk); display:flex; align-items:center; gap:6px; }
+  .canli i { width:8px; height:8px; border-radius:50%; background:#555; display:inline-block; }
+  .canli.bagli i { background:#3fb950; box-shadow:0 0 8px #3fb950; }
+  main { display:grid; grid-template-columns: 1fr 380px; min-height:0; }
+  #harita { height:100%; }
+  aside { border-left:1px solid #253240; display:flex; flex-direction:column; min-height:0; }
+  .filtre { display:flex; gap:8px; padding:10px; border-bottom:1px solid #253240; }
+  select, label { background:var(--kart); color:var(--yazi); border:1px solid #2d3b4a; border-radius:6px; padding:6px 8px; font-size:13px; }
+  label { display:flex; align-items:center; gap:6px; cursor:pointer; }
+  #liste { overflow-y:auto; flex:1; padding:8px; display:flex; flex-direction:column; gap:8px; }
+  .olay { background:var(--kart); border-radius:8px; padding:10px 12px; border-left:4px solid; cursor:pointer; transition: transform .15s; }
+  .olay:hover { transform: translateX(-2px); }
+  .olay.taze { animation: parla 2.5s ease-out; }
+  @keyframes parla { 0% { box-shadow:0 0 0 3px #fff8; } 100% { box-shadow:none; } }
+  .olay .ust { display:flex; justify-content:space-between; font-size:12px; color:var(--soluk); }
+  .olay .baslik { font-weight:600; margin:4px 0; }
+  .rozet { display:inline-block; padding:1px 7px; border-radius:10px; font-size:11px; font-weight:700; color:#111; }
+  .birim { font-size:12px; color:var(--soluk); }
+  .not { font-size:11px; color:#f0b429; margin-top:4px; }
+  .leaflet-popup-content { font-size:13px; }
+  .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Şehir <span>Nabzı</span> · Belediye Paneli</h1>
+  <div class="sayac" id="sayac"></div>
+  <div class="canli" id="canli"><i></i><span>bağlanıyor…</span></div>
+</header>
+<main>
+  <div id="harita"></div>
+  <aside>
+    <div class="filtre">
+      <select id="fBirim"><option value="">Tüm birimler</option></select>
+      <select id="fAciliyet"><option value="">Tüm aciliyetler</option></select>
+      <label><input type="checkbox" id="fYogunluk"> Yoğunluk</label>
+    </div>
+    <div id="liste"></div>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
+<script>
+const API = location.origin;
+const RENK = { kritik:'#d62828', yuksek:'#f77f00', orta:'#e9c46a', dusuk:'#2a9d8f' };
+let SOZLUK = { birimler:{}, aciliyet:{}, kategoriler:{} };
+const olaylar = new Map();
+const isaretler = new Map();
+
+const harita = L.map('harita').setView([41.015, 28.96], 12);
+// Ücretsiz OpenStreetMap altlığı (anahtar gerektirmez). Koyu görünüm CSS filtresiyle.
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 19 }).addTo(harita);
+let yogunlukKatmani = null;
+
+function zamanFarki(iso) {
+  const dk = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (dk < 1) return 'şimdi';
+  if (dk < 60) return dk + ' dk önce';
+  if (dk < 1440) return Math.round(dk/60) + ' sa önce';
+  return Math.round(dk/1440) + ' gün önce';
+}
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function filtredenGeciyor(o) {
+  const b = fBirim.value, a = fAciliyet.value;
+  if (['cozuldu','reddedildi'].includes(o.durum)) return false;
+  return (!b || o.birimler.includes(b)) && (!a || o.aciliyet === a);
+}
+
+function isaretCiz(o) {
+  if (isaretler.has(o.id)) { harita.removeLayer(isaretler.get(o.id)); isaretler.delete(o.id); }
+  if (!filtredenGeciyor(o)) return;
+  const r = 7 + Math.min(o.bildirim_sayisi, 10) * 1.5;
+  const m = L.circleMarker([o.lat, o.lng], { radius:r, color:RENK[o.aciliyet], fillColor:RENK[o.aciliyet],
+    fillOpacity:.75, weight: o.aciliyet === 'kritik' ? 3 : 1 }).addTo(harita);
+  m.bindPopup(`<b>${esc(SOZLUK.kategoriler[o.kategori] || o.kategori)}</b> · ${esc(SOZLUK.aciliyet[o.aciliyet])}<br>
+    ${o.bildirim_sayisi} bildirim · ${zamanFarki(o.ilk_zaman)}<br>
+    <small>${o.birimler.map(b => esc(SOZLUK.birimler[b] || b)).join(', ')}</small>
+    ${o.gerekce ? `<br><i>${esc(o.gerekce)}</i>` : ''}`);
+  isaretler.set(o.id, m);
+}
+
+function listeCiz(tazeId) {
+  const sirali = [...olaylar.values()].filter(filtredenGeciyor).sort((a,b) => b.oncelik - a.oncelik);
+  liste.innerHTML = sirali.map(o => `
+    <div class="olay ${o.id === tazeId ? 'taze' : ''}" style="border-color:${RENK[o.aciliyet]}" data-id="${o.id}">
+      <div class="ust"><span>#${o.id} · ${zamanFarki(o.ilk_zaman)}</span><span>öncelik ${o.oncelik}</span></div>
+      <div class="baslik">${esc(SOZLUK.kategoriler[o.kategori] || o.kategori)}
+        <span class="rozet" style="background:${RENK[o.aciliyet]}">${esc(SOZLUK.aciliyet[o.aciliyet])}</span>
+        ${o.bildirim_sayisi > 1 ? `<span class="rozet" style="background:#8b98a5">×${o.bildirim_sayisi}</span>` : ''}</div>
+      <div class="birim">→ ${o.birimler.map(b => esc(SOZLUK.birimler[b] || b)).join(', ')}</div>
+      ${o.notlar.slice(-1).map(n => `<div class="not">⚠ ${esc(n)}</div>`).join('')}
+    </div>`).join('') || '<p style="color:var(--soluk);padding:12px">Açık olay yok.</p>';
+  liste.querySelectorAll('.olay').forEach(el => el.onclick = () => {
+    const o = olaylar.get(+el.dataset.id); harita.setView([o.lat, o.lng], 16); isaretler.get(o.id)?.openPopup();
+  });
+  const sayi = a => sirali.filter(o => o.aciliyet === a).length;
+  sayac.innerHTML = `<span><b>${sirali.length}</b>açık olay</span>` +
+    ['kritik','yuksek','orta','dusuk'].map(a => `<span style="color:${RENK[a]}"><b>${sayi(a)}</b>${SOZLUK.aciliyet[a]}</span>`).join('');
+}
+
+function yogunlukCiz() {
+  if (yogunlukKatmani) { harita.removeLayer(yogunlukKatmani); yogunlukKatmani = null; }
+  if (!fYogunluk.checked || !L.heatLayer) return;
+  const agirlik = { kritik:1, yuksek:.7, orta:.45, dusuk:.25 };
+  yogunlukKatmani = L.heatLayer([...olaylar.values()].filter(filtredenGeciyor)
+    .map(o => [o.lat, o.lng, agirlik[o.aciliyet] * Math.min(o.bildirim_sayisi, 5)]), { radius:30, blur:25 }).addTo(harita);
+}
+
+function hepsiniCiz(tazeId) { olaylar.forEach(isaretCiz); listeCiz(tazeId); yogunlukCiz(); }
+
+async function baslat() {
+  SOZLUK = await (await fetch(API + '/sozluk')).json();
+  for (const [k, v] of Object.entries(SOZLUK.birimler)) fBirim.add(new Option(v, k));
+  for (const [k, v] of Object.entries(SOZLUK.aciliyet)) fAciliyet.add(new Option(v, k));
+  (await (await fetch(API + '/olaylar')).json()).forEach(o => olaylar.set(o.id, o));
+  hepsiniCiz();
+  [fBirim, fAciliyet, fYogunluk].forEach(el => el.onchange = () => hepsiniCiz());
+
+  const kaynak = new EventSource(API + '/akis');
+  const durum = (ok, yazi) => { canli.className = 'canli' + (ok ? ' bagli' : ''); canli.querySelector('span').textContent = yazi; };
+  kaynak.addEventListener('bagli', () => durum(true, 'canlı'));
+  kaynak.onerror = () => durum(false, 'bağlantı koptu, yeniden deneniyor…');
+  const guncelle = e => { const o = JSON.parse(e.data); olaylar.set(o.id, o); isaretCiz(o); listeCiz(o.id); yogunlukCiz();
+    if (e.type === 'yeni_olay' && o.aciliyet === 'kritik') { harita.flyTo([o.lat, o.lng], 15); setTimeout(() => isaretler.get(o.id)?.openPopup(), 900); } };
+  kaynak.addEventListener('yeni_olay', guncelle);
+  kaynak.addEventListener('olay_guncellendi', guncelle);
+}
+baslat().catch(e => { liste.innerHTML = '<p style="color:#f85149;padding:12px">Sunucuya bağlanılamadı: ' + esc(e.message) + '</p>'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Bulut sunucusu (Render) kurulumu: uygulamanın paketleri + yüz bulanıklaştırma
+-r requirements.txt
+opencv-python-headless>=4.8,<5  # OpenCV 5.1+ yüz algılayıcıyı (CascadeClassifier) ana paketten çıkardı

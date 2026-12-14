@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Şehrin Nabzı">
+  <title>Şehrin Nabzı</title>
+  <!-- Telefona "ana ekrana ekle" ile kurulabilmesi için (adresler mobil.py'de) -->
+  <link rel="manifest" href="/m/manifest.webmanifest">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/mobil/simge/apple-touch-icon.png">
+  <link rel="stylesheet" href="/static/vendor/leaflet.css">
+  <!-- Ortak stiller (Alperen) -->
+  <link rel="stylesheet" href="/static/mobil/temel.css">
+  <!-- Her ekranın kendi stili: herkes YALNIZCA kendi ekranının dosyasını düzenler (bkz. MOBIL_REHBER.md) -->
+  <link rel="stylesheet" href="/static/mobil/ekranlar/bildir.css">
+  <link rel="stylesheet" href="/static/mobil/ekranlar/yakinimda.css">
+  <link rel="stylesheet" href="/static/mobil/ekranlar/bildirimlerim.css">
+</head>
+<body>
+  <!-- temel.js açılışta burayı doldurur. Bu yazı yalnızca ilk saniyede görünür. -->
+  <div id="uygulama">
+    <div class="acilis">
+      <div class="acilis-marka"><span class="marka-isaret" aria-hidden="true"></span><span>Şehrin <b>Nabzı</b></span></div>
+      <p class="acilis-yazi">Yükleniyor…</p>
+    </div>
+  </div>
+  <noscript><p class="noscript">Şehrin Nabzı'nı kullanmak için tarayıcınızda JavaScript açık olmalı.</p></noscript>
+
+  <!-- Sıra önemli: önce harita kütüphanesi ve ortak kod, sonra ekranlar. Satır içi kod yok (güvenlik: CSP). -->
+  <script defer src="/static/vendor/leaflet.js"></script>
+  <script defer src="/static/mobil/temel.js"></script>
+  <script defer src="/static/mobil/ekranlar/bildir.js"></script>
+  <script defer src="/static/mobil/ekranlar/yakinimda.js"></script>
+  <script defer src="/static/mobil/ekranlar/bildirimlerim.js"></script>
+</body>
+</html>

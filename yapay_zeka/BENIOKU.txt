@@ -1,0 +1,18 @@
+Yapay zekâ modülünüzü (ör. Gemini) bu klasöre  siniflandirici.py  adıyla koyun.
+
+İçinde şu fonksiyon olmalı (testler/dogruluk_testi.py ile aynı imza):
+
+    def siniflandir(metin: str, foto_yolu: str | None) -> dict:
+        ...
+        return {"kategori": "su_kanalizasyon", "aciliyet": "kritik", "gerekce": "Açık rögar, düşme riski"}
+
+- kategori: yol_kaldirim, cop_temizlik, su_kanalizasyon, elektrik_aydinlatma, diger
+            (veri setinin ham sınıf adı da olur: "Pothole Issues", "D40", "manhole"...)
+- aciliyet: kritik, yuksek, orta, dusuk
+- API anahtarını koda yazmayın; ortam değişkeninden okuyun (os.environ["GEMINI_API_KEY"]).
+- Yalnızca ücretsiz katmanı/limitleri kullanın (hackathon kuralı).
+
+Dosya konduğunda uygulama yeniden başlatılınca otomatik kullanılır. Hata verirse uygulama
+kural tabanlı yedeğe geçer, bildirim kaybolmaz. Doğruluk testi:
+
+    python testler/dogruluk_testi.py --modul yapay_zeka/siniflandirici.py:siniflandir --bekle 4

@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pillow>=10.0
+pytest>=8
+httpx>=0.27
+google-genai>=1.0
+# Firestore merkezi veritabanı (isteğe bağlı; firebase_anahtari.json yoksa kullanılmaz)
+firebase-admin>=6.0

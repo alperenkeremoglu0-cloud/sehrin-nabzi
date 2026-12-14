@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Şehrin Nabzı · Akıllı Şehir Vatandaş Etkileşim Platformu</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/vendor/leaflet.css">
+  <link rel="stylesheet" href="/static/app.css?v=8.5">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <!-- İBB kurum bloğu: başlığın en solunda, lacivert zeminde beyaz amblem + yazı (logo dosyası varsa görünür) -->
+    <div class="kurum-blok" role="img" aria-label="İstanbul Büyükşehir Belediyesi">
+      <img class="kb-amblem" src="/static/img/kurum-amblem.png" alt="" aria-hidden="true">
+      <img class="kb-yazi" src="/static/img/kurum-yazi.png" alt="" aria-hidden="true">
+    </div>
+    <a class="brand" href="/" aria-label="Şehrin Nabzı ana sayfa">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M2 17h6l3-8 5 15 4-11 2 4h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-col">
+        <span class="brand-text">Şehrin <b>Nabzı</b></span>
+        <span class="brand-sub">Akıllı Şehir Vatandaş Platformu</span>
+      </span>
+    </a>
+    <nav class="topnav" id="topnav"></nav>
+    <div class="user" id="user-area"></div>
+  </header>
+
+  <div class="filigran" aria-hidden="true"></div>
+  <!-- Geniş ekranlarda sol boşlukta kurumsal İBB şeridi (yer yoksa gizlenir) -->
+  <aside class="kurum-serit" aria-hidden="true">
+    <img src="/static/img/kurum-logo.png" alt="">
+    <span class="ks-cizgi"></span>
+    <span class="ks-alt">Akıllı Şehir Platformu</span>
+    <span class="ks-alt2">Vatandaş Bildirimi ve Önceliklendirme</span>
+  </aside>
+  <main id="app" aria-live="polite"></main>
+
+  <footer class="footer">
+    <span><b>Şehrin Nabzı</b> — Akıllı Şehir Vatandaş Etkileşim Platformu · İBB "Şehrin Geleceğini Kodla" Yapay Zekâ Hackathonu prototipi</span>
+  </footer>
+
+  <div class="toast-stack" id="toasts" role="status"></div>
+
+  <script src="/static/vendor/leaflet.js"></script>
+  <script src="/static/vendor/leaflet-heat.js"></script>
+  <script src="/static/app.js?v=8.5"></script>
+</body>
+</html>

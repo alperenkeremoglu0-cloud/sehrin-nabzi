@@ -1,0 +1,1304 @@
+{
+ "aciklama": "Şehir Nabzı test seti (4 kategori). 'foto' alanına test_verisi/fotograflar/ altındaki dosya adını yazın.",
+ "kategoriler": {
+  "yol_kaldirim": "Yol ve kaldırım",
+  "cop_temizlik": "Çöp ve temizlik",
+  "su_kanalizasyon": "Su ve kanalizasyon",
+  "elektrik_aydinlatma": "Elektrik ve aydınlatma",
+  "diger": "Kapsam dışı"
+ },
+ "ornekler": [
+  {
+   "id": "Y01",
+   "metin": "Ana yolda araçlara zarar veren derin bir çukur var",
+   "foto": null,
+   "konum": {
+    "lat": 41.0182,
+    "lng": 28.945,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y02",
+   "metin": "Kaldırım taşları yerinden çıkmış, yaşlılar düşüyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0072,
+    "lng": 28.9711,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "orta",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y03",
+   "metin": "Asfaltta küçük bir çatlak oluşmuş",
+   "foto": null,
+   "konum": {
+    "lat": 40.9881,
+    "lng": 29.035,
+    "ilce": "Kadıköy"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y04",
+   "metin": "Yolun bir kısmı çökmüş, araçlar şerit değiştirmek zorunda kalıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.014,
+    "lng": 28.93,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "kritik",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "Yol çökmesi",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y05",
+   "metin": "Altyapı kazısından sonra yol açık bırakılmış, etrafında hiç uyarı yok",
+   "foto": null,
+   "konum": {
+    "lat": 41.041,
+    "lng": 28.86,
+    "ilce": "Bağcılar"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "kritik",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "Gece görünmeyen kazı çukuru",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y06",
+   "metin": "Rampası olmayan kaldırımdan tekerlekli sandalyeyle inemiyoruz",
+   "foto": null,
+   "konum": {
+    "lat": 41.042,
+    "lng": 29.005,
+    "ilce": "Beşiktaş"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y07",
+   "metin": "Kaldırımdaki demir korkuluk sökülmüş, yanında hemen yol var",
+   "foto": null,
+   "konum": {
+    "lat": 41.01,
+    "lng": 28.956,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y08",
+   "metin": "Yaya geçidi çizgileri tamamen silinmiş",
+   "foto": null,
+   "konum": {
+    "lat": 41.0408,
+    "lng": 28.8711,
+    "ilce": "Esenler"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "orta",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y09",
+   "metin": "Okul önündeki kaldırım parke taşları kalkmış, çocuklar takılıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0251,
+    "lng": 29.016,
+    "ilce": "Üsküdar"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "orta",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y10",
+   "metin": "Arnavut kaldırımlı sokakta taşlar oyulmuş, motosikletliler düşüyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0302,
+    "lng": 28.9495,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y11",
+   "metin": "Kasis çok yüksek yapılmış, arabaların altı vuruyor",
+   "foto": null,
+   "konum": {
+    "lat": 40.993,
+    "lng": 28.908,
+    "ilce": "Zeytinburnu"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Şikâyet niteliğinde",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "Y12",
+   "metin": "Yağmurdan sonra asfaltta çukurlar oluştu, içleri su dolu",
+   "foto": null,
+   "konum": {
+    "lat": 41.039,
+    "lng": 28.865,
+    "ilce": "Bağcılar"
+   },
+   "beklenen": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "YOL_BAKIM"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "'su' geçiyor ama yol sorunu",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C01",
+   "metin": "Çöp konteyneri üç gündür boşaltılmadı, taşıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0098,
+    "lng": 28.955,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "orta",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C02",
+   "metin": "Boş arsaya moloz ve inşaat atığı dökülmüş",
+   "foto": null,
+   "konum": {
+    "lat": 41.0381,
+    "lng": 28.8622,
+    "ilce": "Bağcılar"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "orta",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C03",
+   "metin": "Duvarlara grafiti yapılmış",
+   "foto": null,
+   "konum": {
+    "lat": 40.992,
+    "lng": 29.027,
+    "ilce": "Kadıköy"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C04",
+   "metin": "Pazar yerinden sonra sokak çöp içinde kaldı, kokuyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0201,
+    "lng": 28.942,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "orta",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C05",
+   "metin": "Parkın içine kırık cam şişeler atılmış, çocuk oyun alanında",
+   "foto": null,
+   "konum": {
+    "lat": 41.0285,
+    "lng": 28.947,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "Yaralanma riski",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C06",
+   "metin": "Konteynerin kapağı kırık, sokak hayvanları çöpü yola saçıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.044,
+    "lng": 28.876,
+    "ilce": "Esenler"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "orta",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C07",
+   "metin": "Kullanılmış şırıngalar sokağa atılmış",
+   "foto": null,
+   "konum": {
+    "lat": 41.005,
+    "lng": 28.927,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Tıbbi atık",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C08",
+   "metin": "Sahilde plastik ve çöp birikmiş",
+   "foto": null,
+   "konum": {
+    "lat": 40.984,
+    "lng": 29.024,
+    "ilce": "Kadıköy"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C09",
+   "metin": "Çöp kamyonu sabah 5'te gelip çok gürültü yapıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.026,
+    "lng": 29.013,
+    "ilce": "Üsküdar"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Gürültü şikâyeti ama İSTAÇ'ın işi",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C10",
+   "metin": "Eski bir koltuk ve buzdolabı kaldırıma bırakılmış",
+   "foto": null,
+   "konum": {
+    "lat": 41.043,
+    "lng": 29.007,
+    "ilce": "Beşiktaş"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C11",
+   "metin": "Konteyner yanıyor, dumanı apartmana giriyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.037,
+    "lng": 28.941,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "kritik",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Yangın: kritik",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "C12",
+   "metin": "Mahalledeki geri dönüşüm kutusu ağzına kadar dolu",
+   "foto": null,
+   "konum": {
+    "lat": 40.9905,
+    "lng": 28.91,
+    "ilce": "Zeytinburnu"
+   },
+   "beklenen": {
+    "kategori": "cop_temizlik",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "ISTAC"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S01",
+   "metin": "Ana caddede su borusu patladı, yol göle döndü",
+   "foto": null,
+   "konum": {
+    "lat": 41.0153,
+    "lng": 28.949,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "kritik",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S02",
+   "metin": "Kaldırımın kenarından küçük bir su sızıntısı var",
+   "foto": null,
+   "konum": {
+    "lat": 41.0222,
+    "lng": 28.9551,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "orta",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S03",
+   "metin": "Yolda kapağı açık rögar var, gece hiç görünmüyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0119,
+    "lng": 28.9402,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "kritik",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S04",
+   "metin": "Rögardan sokağa pis su taşıyor, koku dayanılmaz",
+   "foto": null,
+   "konum": {
+    "lat": 41.0402,
+    "lng": 28.8561,
+    "ilce": "Bağcılar"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S05",
+   "metin": "Bodrum katı su bastı, sokaktaki su seviyesi yükseliyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0362,
+    "lng": 28.9415,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S06",
+   "metin": "Yağmur ızgarası yapraklarla tıkanmış, köşede su birikiyor",
+   "foto": null,
+   "konum": {
+    "lat": 40.9895,
+    "lng": 29.03,
+    "ilce": "Kadıköy"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "orta",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S07",
+   "metin": "İki gündür mahallede sular akmıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.042,
+    "lng": 28.874,
+    "ilce": "Esenler"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S08",
+   "metin": "Musluktan gelen su bulanık ve kötü kokuyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.024,
+    "lng": 29.017,
+    "ilce": "Üsküdar"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "Sağlık riski",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S09",
+   "metin": "Alt geçidi su bastı, arabalar içinde kaldı",
+   "foto": null,
+   "konum": {
+    "lat": 41.0101,
+    "lng": 28.9515,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "kritik",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S10",
+   "metin": "Rögar kapağı yerinden oynamış, üstünden geçen araçlar ses çıkarıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0435,
+    "lng": 29.0045,
+    "ilce": "Beşiktaş"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "orta",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S11",
+   "metin": "Yangın musluğundan sürekli su akıyor",
+   "foto": null,
+   "konum": {
+    "lat": 40.995,
+    "lng": 28.906,
+    "ilce": "Zeytinburnu"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "orta",
+    "birimler": [
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "S12",
+   "metin": "Burası çok kötü kokuyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0205,
+    "lng": 28.9425,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "orta",
+    "birimler": [
+     "ISKI"
+    ],
+    "kabul_edilen_kategoriler": [
+     "su_kanalizasyon",
+     "cop_temizlik"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Belirsiz: çöp de olabilir",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E01",
+   "metin": "Elektrik direği devrilmiş, kablolar yerde duruyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0035,
+    "lng": 28.9281,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "kritik",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E02",
+   "metin": "Kaldırımdaki elektrik kabloları açıkta, üstü kapatılmamış",
+   "foto": null,
+   "konum": {
+    "lat": 41.0041,
+    "lng": 28.929,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "Kocamustafapaşa haberi",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E03",
+   "metin": "Trafo binasının kapısı kırık, içeri çocuklar giriyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0189,
+    "lng": 28.9399,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E04",
+   "metin": "Sokak lambası bir haftadır yanmıyor, gece çok karanlık",
+   "foto": null,
+   "konum": {
+    "lat": 40.9903,
+    "lng": 29.0291,
+    "ilce": "Kadıköy"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "orta",
+    "birimler": [
+     "AYEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "Anadolu yakası -> AYEDAŞ",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E05",
+   "metin": "Yağmurdan sonra sokağımızdaki lamba yanmıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0272,
+    "lng": 28.944,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "orta",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "'yağmur' yanlış kritik alarm vermemeli",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E06",
+   "metin": "Parktaki lambalar gündüz de yanıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.028,
+    "lng": 28.9465,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E07",
+   "metin": "Direkteki kablo kopmuş, sarkıyor ve kıvılcım çıkarıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0395,
+    "lng": 28.861,
+    "ilce": "Bağcılar"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "kritik",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E08",
+   "metin": "Sokak lambası sürekli yanıp sönüyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0255,
+    "lng": 29.0145,
+    "ilce": "Üsküdar"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "AYEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E09",
+   "metin": "Mahallede 6 saattir elektrik yok",
+   "foto": null,
+   "konum": {
+    "lat": 41.0415,
+    "lng": 28.8725,
+    "ilce": "Esenler"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E10",
+   "metin": "Aydınlatma direğinin alt kapağı açık, içindeki kablolar görünüyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0445,
+    "lng": 29.0035,
+    "ilce": "Beşiktaş"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E11",
+   "metin": "Alt geçidin ışıkları yanmıyor, gece kimse geçemiyor",
+   "foto": null,
+   "konum": {
+    "lat": 40.996,
+    "lng": 28.905,
+    "ilce": "Zeytinburnu"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "orta",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E12",
+   "metin": "Elektrik panosundan cızırtı sesi ve yanık kokusu geliyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.011,
+    "lng": 28.959,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "kritik",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E13",
+   "metin": "Ana caddede art arda beş altı lamba yanmıyor, yol zifiri karanlık",
+   "foto": null,
+   "konum": {
+    "lat": 41.016,
+    "lng": 28.948,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "Calgary: Many Out Major Road",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E14",
+   "metin": "Sokağımızdaki lambaların hepsi aynı anda söndü",
+   "foto": null,
+   "konum": {
+    "lat": 41.0435,
+    "lng": 28.8745,
+    "ilce": "Esenler"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "orta",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "Calgary: Many Out Residential Road",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E15",
+   "metin": "Evimizin önündeki tek lamba yanmıyor",
+   "foto": null,
+   "konum": {
+    "lat": 40.993,
+    "lng": 29.026,
+    "ilce": "Kadıköy"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "AYEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "Calgary: One Out Residential Road",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E16",
+   "metin": "Lambanın camlı kapağı açılmış, sallanıyor, içi görünüyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.006,
+    "lng": 28.93,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "Calgary: Lens Cover Open",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E17",
+   "metin": "Yaya üst geçidinin lambaları yanmıyor, akşam kimse geçemiyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.04,
+    "lng": 28.868,
+    "ilce": "Bağcılar"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "orta",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "Calgary: Pedestrian Bridge OR Underpass",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "E18",
+   "metin": "Otoyolun bu bölümünde aydınlatma tamamen çalışmıyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.045,
+    "lng": 29.001,
+    "ilce": "Beşiktaş"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "yuksek",
+    "birimler": [
+     "BEDAS"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "Calgary: Deerfoot or Stoney Trail (otoyol)",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "X01",
+   "metin": "Parkın çıkışında su birikintisi var, yanındaki aydınlatma direğinin kapağı açık, kablolar suya değiyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0298,
+    "lng": 28.9479,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "kritik",
+    "birimler": [
+     "BEDAS",
+     "ISKI"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "Balat senaryosu",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "X02",
+   "metin": "Yağmurdan sonra kaldırımdaki su birikintisine basınca ayağım karıncalandı, çocuklar buradan geçiyor",
+   "foto": null,
+   "konum": {
+    "lat": 41.0312,
+    "lng": 28.9502,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "elektrik_aydinlatma",
+    "aciliyet": "kritik",
+    "birimler": [
+     "BEDAS",
+     "ISKI"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Görünür kablo yok, sadece belirti",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "X03",
+   "metin": "Alt geçidi su bastı, içindeki elektrik panosu suyun içinde kaldı",
+   "foto": null,
+   "konum": {
+    "lat": 41.0105,
+    "lng": 28.952,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "kritik",
+    "birimler": [
+     "ISKI",
+     "BEDAS"
+    ]
+   },
+   "zorluk": "kolay",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "X04",
+   "metin": "Su borusu patlamış, su yer altındaki elektrik kutusuna doğru akıyor",
+   "foto": null,
+   "konum": {
+    "lat": 40.9915,
+    "lng": 29.0285,
+    "ilce": "Kadıköy"
+   },
+   "beklenen": {
+    "kategori": "su_kanalizasyon",
+    "aciliyet": "kritik",
+    "birimler": [
+     "ISKI",
+     "AYEDAS"
+    ]
+   },
+   "zorluk": "orta",
+   "not": "",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "O02",
+   "metin": "Komşum arabasını yanlış park ediyor, çok sinirliyim",
+   "foto": null,
+   "konum": {
+    "lat": 41.0261,
+    "lng": 29.014,
+    "ilce": "Üsküdar"
+   },
+   "beklenen": {
+    "kategori": "diger",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "BEYAZ_MASA"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Kapsam dışı",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "O03",
+   "metin": "Parkta saldırgan bir köpek sürüsü var",
+   "foto": null,
+   "konum": {
+    "lat": 41.0278,
+    "lng": 28.9458,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "diger",
+    "aciliyet": "orta",
+    "birimler": [
+     "BEYAZ_MASA"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Kapsam dışı (veteriner)",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "O04",
+   "metin": "asdfgh",
+   "foto": null,
+   "konum": {
+    "lat": 41.015,
+    "lng": 28.95,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "diger",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "BEYAZ_MASA"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Anlamsız metin",
+   "kaynak": "elle yazıldı"
+  },
+  {
+   "id": "O05",
+   "metin": "Sokağımız çok güzel, teşekkürler",
+   "foto": null,
+   "konum": {
+    "lat": 41.03,
+    "lng": 28.95,
+    "ilce": "Fatih"
+   },
+   "beklenen": {
+    "kategori": "diger",
+    "aciliyet": "dusuk",
+    "birimler": [
+     "BEYAZ_MASA"
+    ]
+   },
+   "zorluk": "zor",
+   "not": "Sorun değil",
+   "kaynak": "elle yazıldı"
+  }
+ ],
+ "tekrar_testi": [
+  {
+   "id": "R1",
+   "metin": "Sokağın ortasında çukur var",
+   "konum": {
+    "lat": 40.9881,
+    "lng": 29.032,
+    "ilce": "Kadıköy"
+   },
+   "ai": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "orta",
+    "gerekce": ""
+   }
+  },
+  {
+   "id": "R2",
+   "metin": "Burada büyük bir çukur oluştu, araba girdi",
+   "konum": {
+    "lat": 40.9883,
+    "lng": 29.03215,
+    "ilce": "Kadıköy"
+   },
+   "ai": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "orta",
+    "gerekce": ""
+   }
+  },
+  {
+   "id": "R3",
+   "metin": "Çukur hâlâ kapanmadı",
+   "konum": {
+    "lat": 40.98795,
+    "lng": 29.0323,
+    "ilce": "Kadıköy"
+   },
+   "ai": {
+    "kategori": "yol_kaldirim",
+    "aciliyet": "orta",
+    "gerekce": ""
+   }
+  }
+ ]
+}

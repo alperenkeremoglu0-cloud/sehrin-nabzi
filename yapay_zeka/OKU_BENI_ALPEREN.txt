@@ -1,0 +1,77 @@
+YAPAY ZEKÂ MODÜLÜ - BİRLEŞTİRME NOTU (Alperen)
+================================================
+
+EKLENENLER (hepsi yapay_zeka/ klasöründe)
+  siniflandirici.py   Uygulamanın ai.py'si bu dosyayı kendisi bulur. Gemini sonucunu
+                      uygulamanın kodlarına çevirir (yol_kaldirim..., kritik/yuksek/orta/dusuk).
+                      Gemini cevap vermezse hata fırlatır; uygulama kendi kural tabanlı
+                      yedeğine geçer (vatandaşın seçtiği kategorileri de dikkate alan yedek).
+  gemini_analiz.py    Asıl yapay zekâ: metin + fotoğraf Gemini'ye gider, 5 kategoriden biri,
+                      1-5 aciliyet ve tek cümle gerekçe döner. Fotoğraf 1024 piksele
+                      küçültülür. 20 sn zaman sınırı, 2 deneme + ücretsiz yedek model.
+  olcum/              Doğruluk ve güvenlik testleri (çift tıklanan .bat dosyaları),
+                      test verileri, demo fotoğrafı ve ilk ölçüm sonuçları.
+
+KÖTÜ NİYETLİ / ALAKASIZ BİLDİRİM KONTROLÜ
+  Yapay zekâ her bildirime bir de geçerlilik verir: gecerli | supheli | alakasiz (+ vatandaşa tek cümle uyarı).
+  alakasiz: maç, reklam, şaka, ilgisiz fotoğraf. Bildirim kaydedilmez, fotoğraf silinir, vatandaş formda
+            nedenini görür ve düzeltip tekrar gönderebilir.
+  supheli:  metin bir sorun anlatıyor ama fotoğraf başka şey gösteriyor vb. Beyaz Masa'ya (canlı destek) gider;
+            hızlı etiketler ve vatandaş derecesi aciliyeti yükseltemez; "kapsam dışı" olarak kaydedildiği için
+            yakındaki gerçek kayıtlarla birleşip onların önceliğini yükseltemez.
+  Yapay zekâ cevap veremezse geçerlilik denetlenmez (gerçek bildirim engellenmesin diye).
+
+UYGULAMANIN DOSYALARINDAKİ DEĞİŞİKLİKLER
+  1) server.py: bildirim_gonder içinde yapay zekâ çağrısı ayrı iş parçacığında:
+         sonuc = await run_in_threadpool(ai.analiz_et, ...)
+     (+ "from fastapi.concurrency import run_in_threadpool")
+     Neden: Gemini birkaç saniye sürebiliyor. Eski hâliyle bu sürede bütün sunucu
+     donuyordu (birim panelleri, canlı akış). Denendi: 4 sn'lik bir analiz sırasında
+     başka bir istek eski hâlde 3,5 sn bekledi, yeni hâlde 0,01 sn'de cevaplandı.
+  2) server.py: bildirim_gonder içinde alakasız bildirimi reddetme ve şüpheliyi Beyaz Masa'ya yönlendirme
+     (yukarıdaki kontrol). Vatandaş mesajı ve yanıta "gecerlilik" alanı eklendi.
+  3) ai.py: modelden gelen "gecerlilik" ve "uyari" alanları uygulamaya iletiliyor (kural tabanlı yedekte hep gecerli).
+  4) testler/test_yapay_zeka_gecerlilik.py (yeni): 4 test, Gemini çağrılmadan sahte sınıflandırıcıyla.
+  5) README.md: bildirimin yolculuğu, test sayısı ve yapay zekâ kaynakları.
+  6) requirements.txt: google-genai>=1.0 eklendi.
+  7) .gitignore: yapay_zeka/olcum altındaki test çıktıları ve indirilen fotoğraflar eklendi.
+
+GEMINI ANAHTARI
+  aistudio.google.com/apikey adresinden ücretsiz alınır (AQ. ile başlar, normal).
+  Komut İstemi'nde bir kez:  setx GEMINI_API_KEY anahtariniz   (sonra pencereyi yeniden açın)
+  Anahtar olmadan da uygulama çalışır; sonuçlar kural tabanlı yedekten gelir.
+  Ücretsiz kota proje başına günde 500 istek; İstanbul saatiyle 11:00'de sıfırlanır.
+
+KAPATMAK İÇİN
+  YAPAY_ZEKA_KAPALI=1 ortam değişkeni Gemini'yi kapatır (internetsiz demo için).
+  pytest çalışırken Gemini kendiliğinden kapalıdır: uygulamanın 109 testi kota harcamaz
+  ve hep aynı sonucu verir. Barış'ın son sürümü + bu düzeltmeyle testlerin hepsi geçti.
+
+TESTLER (yapay_zeka/olcum içinde, çift tıklayın, sırayla, aynı anda iki tane açmayın)
+  0_kontrol.bat              Kurulum ve Gemini bağlantısı (1 istek)
+  1_metin_testi.bat          55 etiketli Türkçe bildirim
+  2_foto_testi.bat           road-issues-detection fotoğrafları
+  3_kanada_testi.bat         40 gerçek Calgary sokak lambası kaydı
+  4_guvenlik_testi.bat       12 kandırma denemesi
+  5_demo_provasi.bat         Sunumdaki canlı demo senaryoları
+  6_genel_dogruluk_testi.bat Takımın 62 örneklik testi (testler/dogruluk_testi.py) bu modülle
+
+ai.py'yi değil yapay_zeka/ içindeki dosyaları değiştirmek gerekirse Alperen'e söyleyin.
+
+DÜZELTME (12 Aralık akşamı): VATANDAŞIN YANLIŞ SEÇTİĞİ KATEGORİLER BAŞKA BİRİMLERE GİTMESİN
+  Sorun: vatandaş yola taşan kanalizasyonu bildirip Su'yu seçmeden Yol, Çöp ve Elektrik'i seçti. Yapay zekâ
+  doğru olarak Su ve kanalizasyon / 5 dedi ama bildirim İSTAÇ, Yol Bakım, AYEDAŞ ve İSKİ'nin dördüne gitti,
+  İSTAÇ ana birim oldu. Eski mantık vatandaşın seçimini kesin kabul ediyordu.
+  Yeni mantık: vatandaşın seçimi ipucudur, kararı yapay zekâ verir.
+  - gemini_analiz.py / siniflandirici.py: Gemini artık "ek_kategoriler" de döner: aynı bildirimde açıkça görülen
+    AYRI sorunlar (ör. "boru patladı, yol çöktü" -> Su + ek Yol). Çoğu bildirimde boş liste. Vatandaşın seçimini görmez.
+  - ai.py: ek_kategoriler doğrulanıp (en fazla 2, ana kategoriden farklı) uygulamaya iletilir.
+  - server.py, bildirim_gonder: yapay zekâ çalıştıysa (kaynak == "yapay zekâ modülü") yönlendirme
+    [model_kategori] + ek_kategoriler ile yapılır. Vatandaşın seçip yapay zekânın görmediği kategoriler
+    o birimlere gitmez; vatandaş sonuç ekranında, personel kayıt notlarında görür. Yapay zekâ "Diğer" derse
+    Beyaz Masa yönlendirir. Yapay zekâ cevap veremezse (kural tabanlı yedek) ESKİ davranış aynen sürer.
+  - testler/test_yapay_zeka_gecerlilik.py: 4 yeni test (ekran görüntüsündeki durum dahil).
+  - Fotoğraf zorunluluğu Barış'ın sürümündeki hâliyle kullanıldı (sabitler.FOTO_ZORUNLU).
+  - olcum/demo_provasi.py: 2 yeni senaryo (yola taşan kanalizasyon -> yalnız İSKİ; iki ayrı sorun -> İSKİ + Yol Bakım).
+  Bu düzeltme Barış'ın GitHub'daki son sürümüne (fotoğraf zorunlu, çevrimiçi/Render sürümü) uygulandı.
+  ai.py'de yalnızca ek_kategoriler alanı eklendi (yapay zekâ köprüsü; Alperen'in tarafı).

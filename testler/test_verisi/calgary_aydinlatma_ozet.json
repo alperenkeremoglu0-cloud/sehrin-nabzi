@@ -1,0 +1,39 @@
+{
+  "kaynak": "City of Calgary 311 Service Requests (Open Calgary)",
+  "link": "https://data.calgary.ca/Services-and-Amenities/311-Service-Requests/iahh-g8bj",
+  "sadece_sokak_lambasi_csv": "https://data.calgary.ca/resource/iahh-g8bj.csv?$where=service_name%20like%20%27%25Streetlight%25%27&$limit=200000",
+  "lisans": "Open Calgary kullanım şartları (https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa)",
+  "cekilme_tarihi": "2026-12-12",
+  "not": "Tablo verisi: fotoğraf ve vatandaş metni yok. Kapanma tarihi tamir tarihi değildir (311 kaydı iş emrine aktarılınca kapanıyor).",
+  "toplam_311_kaydi": 7590935,
+  "sokak_lambasi_kaydi": 151380,
+  "tarih_araligi": ["2012-01-01", "2026-12-10"],
+  "ture_gore": {
+    "Roads - Streetlight Maintenance": 101754,
+    "Z - Roads - Streetlight - Many Out Residential Road": 12767,
+    "Z - Roads - Streetlight - One Out Residential Road": 11883,
+    "Roads - Streetlight - General Inquiry": 8050,
+    "Roads - Streetlight Damage": 7878,
+    "Z - Roads - Streetlight - Many Out Major Road": 2972,
+    "Z - Roads - Streetlight - ON Daytime": 1566,
+    "Z - Roads - Streetlight - Flickering or Cycling ON/OFF": 1390,
+    "Z - Roads - Streetlight - General Inquiry": 789,
+    "Z - Roads - Streetlight - Damage": 755,
+    "Z - Roads - Streetlight - One Out Major Road": 737,
+    "Z - Roads - Streetlight - Deerfoot or Stoney Trail": 306,
+    "Roads - Streetlight - LED Retrofit Program": 221,
+    "Z - Roads - Streetlight - Pedestrian Bridge OR Underpass": 153,
+    "Z - Roads - Streetlight - Lens Cover Open": 97,
+    "Roads - Streetlight - Specialty and Bridge Light Maintenance": 49,
+    "Z CT - Downtown 7 Ave LRT Corridor - Streetlight": 13
+  },
+  "aya_gore": {"1": 18510, "2": 14159, "3": 15075, "4": 12483, "5": 8404, "6": 6407,
+               "7": 7913, "8": 11225, "9": 14079, "10": 16737, "11": 14822, "12": 11566},
+  "kanala_gore": {"Telefon": 92819, "Mobil uygulama": 29199, "Diğer": 19360, "Web": 10002},
+  "duruma_gore": {"Kapandı": 131339, "Tekrar (kapandı)": 19866, "Açık": 174},
+  "yorum": {
+    "tekrar_orani_yuzde": 13.1,
+    "ocak_haziran_orani": 2.9,
+    "mobil_uygulama_payi_yuzde": 19.3
+  }
+}

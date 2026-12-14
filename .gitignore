@@ -1,0 +1,20 @@
+sehir_nabzi.db
+uploads/
+api_anahtari.txt
+.env
+__pycache__/
+.venv/
+*.pyc
+test_raporu.md
+test_sonuclari.csv
+.pytest_cache/
+# yapay zekâ ölçüm çıktıları ve indirilen test fotoğrafları
+yapay_zeka/olcum/*_sonuclari.csv
+yapay_zeka/olcum/fotolar/
+hata_kaydi.txt
+# Firebase hizmet hesabı anahtarı: GİZLİ, asla GitHub'a gönderilmez
+firebase_anahtari.json
+*firebase-adminsdk*.json
+sehir_nabzi_yedek_*.db
+# İnternet linki için indirilen cloudflared programı
+araclar/

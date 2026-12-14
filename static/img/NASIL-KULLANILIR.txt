@@ -1,0 +1,17 @@
+Bu klasöre aşağıdaki adlarla dosya koyarsanız uygulama otomatik kullanır:
+
+  kurum-logo.png   → İstanbul Büyükşehir Belediyesi (İBB) logosu. Konduğunda:
+                       - üst menüde ŞehirNabzı yazısının solunda,
+                       - giriş ekranında sağ üstte ve giriş kartının üstünde,
+                       - tüm panellerin arka planında ortada, çok soluk (%5) filigran olarak görünür
+                         (tıklamaları engellemez).
+                     Şeffaf arka planlı PNG önerilir (en az 400 px genişlik).
+                     Resmi logoyu İBB'nin kendi kaynağından alın; kullanım için organizasyona danışın.
+                     Uygulamanın alt bilgisinde "İBB Hackathonu prototipi" yazar; resmi bir İBB hizmeti
+                     olduğu izlenimi vermez.
+
+  giris-arka.jpg   → Giriş ekranı arka plan fotoğrafı (ör. kendi çektiğiniz bir İstanbul fotoğrafı).
+                     Konmazsa uygulamanın kendi sade İstanbul silueti (sehir-sade.svg) kullanılır.
+                     Geniş (yatay) ve en az 1920 px genişliğinde bir fotoğraf önerilir.
+
+Dosyayı ekledikten sonra tarayıcıda Ctrl + F5'e basın.

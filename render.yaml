@@ -1,0 +1,23 @@
+# Render "Blueprint": Render panelinde New + -> Blueprint -> bu depoyu seçin. Ayrıntı: CANLIYA_ALMA.md
+services:
+  - type: web
+    name: sehir-nabzi
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements-sunucu.txt
+    startCommand: python calistir.py --bulut-sunucu
+    healthCheckPath: /api/saglik
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: PYTHONIOENCODING
+        value: utf-8
+      # Gizli değerler: Render panelinde siz girersiniz, GitHub'a yazılmaz
+      - key: FIREBASE_ANAHTARI_JSON
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
