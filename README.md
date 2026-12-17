@@ -3,6 +3,13 @@
 İBB için yapay zekâ destekli vatandaş bildirim ve önceliklendirme platformu.
 "Şehrin Geleceğini Kodla: Yapay Zekâ Hackathonu" · Tema: Vatandaş Bildirimi ve Önceliklendirme
 
+> 🇬🇧 **English summary:** Şehrin Nabzı ("The City's Pulse") is an AI-powered citizen reporting platform built in 2 days at the
+> Tech Istanbul "Code the City's Future" AI Hackathon (December 2026). Citizens report city problems with a photo; Google Gemini
+> analyses the photo and text, assigns an urgency level (1–5) and routes the report to the responsible municipal unit, whose
+> panel lists work by priority. Irrelevant or manipulative reports are filtered, duplicates are merged, and citizens track
+> status from their phone. Measured results: 91% category accuracy on Turkish reports, 40/40 on real Calgary 311 records,
+> and 12/12 resistance to prompt injection attacks. This is a hackathon prototype, not an official İBB application.
+
 > **Hackathon prototipi.** Bu proje, İBB / Tech Istanbul "Şehrin Geleceğini Kodla: Yapay Zekâ Hackathonu"
 > (12–13 Aralık 2026) için iki günde geliştirildi. Resmi bir İBB uygulaması değildir; İBB adı, birimleri ve logosu
 > yalnızca yarışma temasına uygun bir prototip olarak kullanılmıştır.
